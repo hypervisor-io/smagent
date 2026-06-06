@@ -1,0 +1,41 @@
+<<<<<<< SEARCH
+    try:
+        # Flush stdout/stderr before exec to ensure python output is captured
+        sys.stdout.flush()
+        sys.stderr.flush()
+
+        # Use subprocess.run to execute and capture result to pass back to the caller (executor.py)
+        # However, executor.py captures this script's stdout.
+        # So we should just run it and let stdout flow through.
+        # Using os.execv replaces the python process, preserving PID and return codes simpler.
+        os.execv(script_path, cmd)
+    except Exception as e:
+        print(f"Error executing script: {e}", file=sys.stderr)
+        sys.exit(1)
+=======
+    try:
+        # Flush stdout/stderr before exec to ensure python output is captured
+        sys.stdout.flush()
+        sys.stderr.flush()
+
+        # Use subprocess.run to execute and capture result to pass back to the caller (executor.py)
+        # However, executor.py captures this script's stdout.
+        # So we should just run it and let stdout flow through.
+        # Using os.execv replaces the python process, preserving PID and return codes simpler.
+        os.execv(script_path, cmd)
+    except OSError as e:
+        if e.errno == 8: # ENOEXEC: Exec format error
+            # Fallback to /bin/sh for scripts without a shebang
+            try:
+                cmd_sh = ["/bin/sh", str(script_path)] + args.args
+                os.execv("/bin/sh", cmd_sh)
+            except Exception as e2:
+                print(f"Error executing script (fallback): {e2}", file=sys.stderr)
+                sys.exit(1)
+        else:
+            print(f"Error executing script: {e}", file=sys.stderr)
+            sys.exit(1)
+    except Exception as e:
+        print(f"Error executing script: {e}", file=sys.stderr)
+        sys.exit(1)
+>>>>>>> REPLACE

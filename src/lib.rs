@@ -1,0 +1,20 @@
+pub mod checks;
+pub mod config;
+pub mod inventory;
+pub mod conn;
+pub mod crypto;
+pub mod discovery;
+pub mod enroll;
+pub mod error;
+pub mod exec;
+pub mod gateway_token;
+pub mod metrics;
+pub mod nexus;
+pub mod protocol;
+pub mod runner;
+pub mod shell;
+pub mod telemetry;
+pub mod update;
+pub mod victoria;
+
+pub use error::{AgentError, Result};
